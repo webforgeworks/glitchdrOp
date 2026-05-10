@@ -12,6 +12,7 @@
 body{background:var(--bg);color:#fff;font-family:'Nunito',sans-serif;overflow-x:hidden;cursor:none}
 #cursor{position:fixed;width:18px;height:18px;border-radius:50%;background:var(--c4);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
 #cursor2{position:fixed;width:38px;height:38px;border-radius:50%;border:2px solid var(--c1);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;mix-blend-mode:difference}
+@media(hover:none)and(pointer:coarse){#cursor,#cursor2{display:none!important}body,button,a,.game-card,.card-play,.nav-btn,.btn-main,.btn-sec,.play-btn,.lb-refresh,#modal-close{cursor:auto!important}}
 body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:100}
 nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;position:sticky;top:0;z-index:50;background:rgba(13,13,13,0.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
 .logo{font-family:'Bangers',cursive;font-size:32px;letter-spacing:2px;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:logoglitch 4s infinite}
@@ -369,14 +370,20 @@ window.loadLeaderboard = function() {
 };
 
 const cursor=document.getElementById('cursor'),cursor2=document.getElementById('cursor2');
-document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';cursor2.style.left=e.clientX+'px';cursor2.style.top=e.clientY+'px';});
-document.querySelectorAll('button,a,.game-card').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2)';cursor2.style.transform='translate(-50%,-50%) scale(0.5)';});el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';cursor2.style.transform='translate(-50%,-50%) scale(1)';});});
+const isTouchDevice=()=>window.matchMedia('(hover:none) and (pointer:coarse)').matches;
+if(!isTouchDevice()){
+  document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';cursor2.style.left=e.clientX+'px';cursor2.style.top=e.clientY+'px';});
+  document.querySelectorAll('button,a,.game-card').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2)';cursor2.style.transform='translate(-50%,-50%) scale(0.5)';});el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';cursor2.style.transform='translate(-50%,-50%) scale(1)';});});
+} else {
+  cursor.style.display='none';
+  cursor2.style.display='none';
+}
 const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
 window.openGame=function(name,id){
   document.getElementById('modal-title').textContent=name;
-  const src = id==='planet-defender' ? 'PlanetDefender.html' : id==='neon-snake' ? 'NeonSnake.html' : id==='void-dash' ? 'VoidDash.html' : '';
+  const src = id==='planet-defender' ? 'planetdefender.html' : id==='neon-snake' ? 'neonsnake.html' : id==='void-dash' ? 'voiddash.html' : '';
   document.getElementById('modal-frame').src=src;
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow='hidden';

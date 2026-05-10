@@ -1,0 +1,51 @@
+{
+  "name": "GlitchDr0p",
+  "short_name": "GlitchDr0p",
+  "description": "Play. Drop. Glitch. Free browser games — Planet Defender, Neon Snake, Void Dash!",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D0D0D",
+  "theme_color": "#FF3CAC",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Planet Defender",
+      "short_name": "Defender",
+      "description": "Play Planet Defender",
+      "url": "/?game=planet-defender",
+      "icons": [{ "src": "favicon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Neon Snake",
+      "short_name": "Snake",
+      "description": "Play Neon Snake",
+      "url": "/?game=neon-snake",
+      "icons": [{ "src": "favicon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Void Dash",
+      "short_name": "Dash",
+      "description": "Play Void Dash",
+      "url": "/?game=void-dash",
+      "icons": [{ "src": "favicon.png", "sizes": "192x192" }]
+    }
+  ]
+}

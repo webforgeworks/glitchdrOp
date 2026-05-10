@@ -152,7 +152,7 @@ const COLORS={pink:'#FF3CAC',cyan:'#00F5FF',green:'#00F5A0',yellow:'#FFEE00',pur
 let score=0,lives=3,dist=0,running=false,lastTime=0;
 let speed=4,gameTime=0,slowMo=false,slowCharge=1,slowDrain=0;
 let particles=[],obstacles=[],orbs=[],gridLines=[],glitches=[];
-let shakeT=0,flashT=0,invTimer=0;
+let shakeT=0,flashT=0,invTimer=0,laserFlashT=0;
 
 // Player
 let px,py,pvx=0,pvy=0,pOnGround=false,pJumped=false,pTrail=[];
@@ -265,7 +265,7 @@ async function startGame(){
   overlay.style.display='none';nameModal.classList.remove('open');
   score=0;lives=3;dist=0;running=true;gameTime=0;speed=4;
   slowMo=false;slowCharge=1;slowDrain=0;
-  particles=[];obstacles=[];orbs=[];glitches=[];shakeT=0;flashT=0;invTimer=0;
+  particles=[];obstacles=[];orbs=[];glitches=[];shakeT=0;flashT=0;invTimer=0;laserFlashT=0;
   initPlayer();initGrid();
   updateHUD();
   lastTime=performance.now();requestAnimationFrame(loop);
@@ -332,13 +332,26 @@ function loop(ts){
   obstacles=obstacles.filter(o=>o.x>-200);
 
   // Collision
+  let laserHit=false;
   for(const o of obstacles){
     if(o.type==='gap') continue;
     if(o.type==='laser'){
-      if(py+PH>o.y&&py<o.y+o.h&&px+PW>0&&px<W){hit=true;break;}
+      if(py+PH>o.y&&py<o.y+o.h&&px+PW>0&&px<W){
+        laserHit=true;
+        // Always bounce player off — no riding the laser ever
+        pvy=-8;pOnGround=false;
+        break;
+      }
     } else {
       if(px+PW-4>o.x&&px+4<o.x+o.w&&py+PH-4>o.y&&py<o.y+o.h){hit=true;break;}
     }
+  }
+
+  // Laser damages but respects invincibility (flashT) like normal obstacles
+  if(laserHit&&!flashT){
+    lives--;shakeT=15;flashT=1;invTimer=15;mkParticles(px+PW/2,py+PH/2,COLORS.yellow,16);playSound('hit');
+    floatText(px,py-20,lives>0?'OUCH!':'GAME OVER',COLORS.yellow);
+    updateHUD();if(lives<=0){setTimeout(showGameOver,300);running=false;}
   }
 
   if(hit&&!flashT){
